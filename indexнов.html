@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2117">
+  <meta name="description" content="AGRO MARKET FINDER — умный поиск сельскохозяйственных объявлений: техника, урожай, животные, корма, семена и услуги.">
+  <title>AGRO MARKET FINDER — всё для хозяйства</title>
+  <style>
+    :root {
+      --bg: #0b2117;
+      --panel: #102d20;
+      --panel-2: #163a29;
+      --gold: #d7b45b;
+      --gold-dark: #b89543;
+      --white: #f5f4ed;
+      --muted: #b9c8bd;
+      --line: rgba(215, 180, 91, .24);
+      --green-line: rgba(153, 202, 163, .25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 85% 4%, rgba(116, 154, 87, .22), transparent 28rem),
+        radial-gradient(circle at 0% 40%, rgba(25, 82, 52, .22), transparent 32rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100% - 40px, 1080px); margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 26px 0 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .06em; }
+    .brand-mark { font-size: 30px; }
+    .brand-name { font-size: 19px; line-height: 1.15; }
+    .brand-name span { color: var(--gold); }
+    .top-link {
+      text-decoration: none; color: var(--muted); font-weight: 700;
+      border: 1px solid var(--green-line); border-radius: 999px; padding: 11px 16px;
+    }
+    .hero { padding: clamp(42px, 8vw, 92px) 0 74px; }
+    .eyebrow {
+      color: var(--gold); font-size: 13px; font-weight: 850;
+      letter-spacing: .18em; text-transform: uppercase; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(42px, 8vw, 78px); line-height: .99;
+      letter-spacing: -.045em; max-width: 850px; margin: 0 0 26px;
+    }
+    h1 span { color: var(--gold); }
+    .lead {
+      max-width: 720px; color: var(--muted);
+      font-size: clamp(18px, 2.5vw, 23px); line-height: 1.65; margin: 0;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 58px; padding: 16px 25px; border-radius: 14px;
+      text-decoration: none; font-size: 17px; font-weight: 850;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--gold); color: #172316; border: 1px solid var(--gold); }
+    .btn-primary:hover { background: #e4c574; }
+    .btn-secondary { border: 1px solid rgba(185, 200, 189, .48); color: var(--white); }
+    .btn-secondary:hover { background: rgba(255,255,255,.06); }
+    section { padding: 28px 0 70px; }
+    .section-title { font-size: clamp(29px, 5vw, 43px); margin: 0 0 12px; letter-spacing: -.025em; }
+    .section-sub { color: var(--muted); font-size: 18px; line-height: 1.6; margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: linear-gradient(145deg, rgba(28, 67, 46, .78), rgba(13, 37, 26, .9));
+      border: 1px solid var(--green-line); border-radius: 22px; padding: 25px;
+      min-height: 190px;
+    }
+    .icon { font-size: 31px; margin-bottom: 20px; }
+    .card h3 { font-size: 21px; margin: 0 0 10px; }
+    .card p { color: var(--muted); line-height: 1.6; margin: 0; }
+    .how {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .step {
+      border-left: 3px solid var(--gold); padding: 5px 18px 8px;
+    }
+    .step b { display: block; font-size: 19px; margin-bottom: 8px; }
+    .step p { color: var(--muted); line-height: 1.55; margin: 0; }
+    .notice {
+      background: rgba(215,180,91,.08); border: 1px solid var(--line);
+      border-radius: 18px; padding: 20px 22px; color: var(--muted); line-height: 1.6;
+    }
+    .notice strong { color: var(--gold); }
+    footer {
+      border-top: 1px solid var(--green-line); padding: 25px 0 36px;
+      color: #91a599; font-size: 14px; line-height: 1.6;
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 620px); }
+      header { padding-top: 20px; }
+      .top-link { font-size: 13px; padding: 9px 12px; }
+      .grid, .how { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .hero { padding-top: 54px; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🌾</div>
+        <div class="brand-name">AGRO <span>MARKET</span><br>FINDER</div>
+      </div>
+      <a class="top-link" href="https://t.me/Market_help95_bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="main-title">
+        <div class="eyebrow">Умный поиск сельскохозяйственных объявлений</div>
+        <h1 id="main-title">Всё для хозяйства.<br><span>В одном поиске.</span></h1>
+        <p class="lead">
+          Ищите предложения по сельхозтехнике, урожаю, животным, кормам,
+          семенам, удобрениям, запчастям и услугам из подключённых разрешённых источников.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://t.me/Market_help95_bot" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+          <a class="btn btn-secondary" href="#how">Как это работает</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <h2 class="section-title" id="features-title">Что умеет помощник</h2>
+        <p class="section-sub">Основные возможности AGRO MARKET FINDER</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔎</div>
+            <h3>Умный поиск</h3>
+            <p>Запросы обычным языком: например, трактор МТЗ до 2 млн рублей в нужном регионе.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🚜</div>
+            <h3>Аграрные категории</h3>
+            <p>Техника, зерно, животные, семена, удобрения, запчасти, корма, земля, услуги и вакансии.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📞</div>
+            <h3>Телефон продавца</h3>
+            <p>Номер показывается, если он открыт в источнике и его использование разрешено. Если номера нет, это будет указано отдельно.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔔</div>
+            <h3>Новые объявления</h3>
+            <p>Получайте уведомления о новых подходящих предложениях из подключённых источников.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">⭐</div>
+            <h3>Избранное</h3>
+            <p>Сохраняйте интересные предложения, чтобы быстро вернуться к ним позже.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🛡️</div>
+            <h3>Проверка информации</h3>
+            <p>Открывайте первоисточник объявления и самостоятельно уточняйте детали у продавца.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="how" aria-labelledby="how-title">
+        <h2 class="section-title" id="how-title">Как это работает</h2>
+        <p class="section-sub">Три простых шага для поиска нужного предложения.</p>
+        <div class="how">
+          <div class="step">
+            <b>1. Откройте бота</b>
+            <p>Нажмите кнопку «Открыть Telegram» и запустите Market help.</p>
+          </div>
+          <div class="step">
+            <b>2. Напишите запрос</b>
+            <p>Укажите, что ищете, желаемую цену и регион.</p>
+          </div>
+          <div class="step">
+            <b>3. Изучите результаты</b>
+            <p>Сравните предложения и перейдите к исходному объявлению для связи с продавцом.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="notice">
+          <strong>Важно:</strong> бот показывает предложения только из подключённых источников.
+          Наличие телефона, фотографий и других данных зависит от информации, доступной в источнике.
+          Всегда проверяйте условия сделки и сведения у продавца.
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://t.me/Market_help95_bot" target="_blank" rel="noopener noreferrer">Перейти к AGRO MARKET FINDER</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div><strong>AGRO MARKET FINDER</strong> — помощник для поиска предложений в сфере сельского хозяйства.</div>
+      <div>© 2026 AGRO MARKET FINDER. Все права защищены.</div>
+    </footer>
+  </div>
+</body>
+</html>
