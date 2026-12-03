@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251b">
+  <meta name="description" content="AGRO MARKET FINDER — умный поиск сельскохозяйственных объявлений России.">
+  <title>AGRO MARKET FINDER — умный поиск для АПК</title>
+  <style>
+    :root{--bg:#0b1711;--panel:#13271c;--green:#1f6b42;--gold:#d8b45a;--text:#f4f5ef;--muted:#b6c4b8}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 80% 0%,#254b32 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    .wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{font-weight:800;letter-spacing:1.2px}.brand span{color:var(--gold)}.pill{border:1px solid #54725b;border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px}
+    .hero{padding:82px 0 56px;max-width:760px}.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;font-size:12px}
+    h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:18px 0}.lead{font-size:18px;color:var(--muted);max-width:640px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-block;text-decoration:none;padding:13px 20px;border-radius:10px;font-weight:bold}
+    .primary{background:var(--gold);color:#182116}.secondary{border:1px solid #66816b;color:var(--text)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+    .card{background:linear-gradient(145deg,#193324,#102219);border:1px solid #31533b;border-radius:16px;padding:20px}
+    .ico{font-size:25px}.card h3{margin:10px 0 5px}.card p{margin:0;color:var(--muted);font-size:14px}
+    h2{font-size:28px;margin:54px 0 8px}.sub{color:var(--muted);margin-top:0}
+    .steps{counter-reset:s}.step{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid #294132}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#284a32;color:var(--gold);font-weight:bold}
+    .notice{margin-top:28px;padding:18px;border-left:3px solid var(--gold);background:#17291e;border-radius:8px;color:var(--muted);font-size:13px}
+    footer{margin-top:55px;padding-top:20px;border-top:1px solid #294132;color:var(--muted);font-size:13px}
+    @media(max-width:600px){.hero{padding-top:58px}.nav{align-items:flex-start}.pill{font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <div class="brand">🌾 AGRO <span>MARKET FINDER</span></div>
+      <div class="pill">ПОИСК ДЛЯ АГРОБИЗНЕСА</div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">УМНЫЙ ПОИСК СЕЛЬСКОХОЗЯЙСТВЕННЫХ ОБЪЯВЛЕНИЙ</div>
+      <h1>Всё для хозяйства.<br><span style="color:var(--gold)">В одном поиске.</span></h1>
+      <p class="lead">Находите предложения по сельхозтехнике, урожаю, животным, кормам, семенам и услугам из подключённых разрешённых источников.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://t.me/" target="_blank" rel="noopener">Открыть Telegram</a>
+        <a class="btn secondary" href="#how">Как это работает</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Что умеет помощник</h2>
+      <p class="sub">Основные возможности AGRO MARKET FINDER</p>
+      <div class="grid">
+        <article class="card"><div class="ico">🔎</div><h3>Умный поиск</h3><p>Запросы обычным языком: например, трактор МТЗ до 2 млн рублей в нужном регионе.</p></article>
+        <article class="card"><div class="ico">🚜</div><h3>Аграрные категории</h3><p>Техника, зерно, животные, семена, удобрения, запчасти, корма, земля, услуги и вакансии.</p></article>
+        <article class="card"><div class="ico">📞</div><h3>Телефон продавца</h3><p>Номер показывается, если источник явно предоставил его и разрешает использование.</p></article>
+        <article class="card"><div class="ico">🔔</div><h3>Новые объявления</h3><p>Периодическая проверка подключённых источников и уведомления только о новых результатах.</p></article>
+        <article class="card"><div class="ico">⭐</div><h3>Избранное и история</h3><p>Сохраняйте интересные предложения, скрывайте ненужные и отправляйте жалобы.</p></article>
+        <article class="card"><div class="ico">🛡️</div><h3>Контроль пользователя</h3><p>Бот не публикует объявления автоматически. Вы сами проверяете информацию и принимаете решение.</p></article>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Как это работает</h2>
+      <p class="sub">Простой процесс из трёх шагов</p>
+      <div class="step">Откройте Telegram-бота и задайте запрос или выберите категорию.</div>
+      <div class="step">Получите карточки найденных объявлений с источником и оригинальной ссылкой.</div>
+      <div class="step">Свяжитесь с продавцом и самостоятельно решите, использовать ли предложение на AGRO MARKET.</div>
+    </section>
+
+    <div class="notice"><b style="color:var(--gold)">Важно об источниках и данных.</b><br>
+      Сбор выполняется только из официальных API, партнёрских каталогов и открытых фидов, использование которых разрешено. Доступ к Avito возможен только при наличии соответствующего официального доступа и прав. Телефоны и фотографии не извлекаются из закрытых разделов и не публикуются без правового основания. Данные в карточке следует проверять по оригинальному объявлению.
+    </div>
+
+    <footer>© <span id="year"></span> AGRO MARKET FINDER. Инструмент поиска объявлений для сельского хозяйства.</footer>
+  </main>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
